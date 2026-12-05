@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. The `call_gemini()` function in `gemini_client.py` wraps the Gemini API call with tenacity's retry decorator, configured for 3 attempts with exponential backoff (1s, 2s, 4s waits). If all attempts fail, it raises `GeminiAPIError` which handler.py converts to a friendly apology message shown to the employee. This prevents temporary network issues or API overloads from breaking the desk.
 5.
 6.
-7.
+7. Each answer's cost comes from the token counts returned in the response's `usage_metadata` field (input, output, and total tokens), which the `@traceable` decorator sends to LangSmith for cost tracking. A typical simple question uses around 15-30 total tokens and completes in under 2 seconds, though the exact numbers depend on question length and answer complexity.
 8.
