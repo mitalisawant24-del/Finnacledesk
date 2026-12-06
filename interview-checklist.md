@@ -35,11 +35,12 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.My tool returns an empty list `[]` when an employee has no expense claims instead of showing an error. For example, when I ran `uv run tools_check.py --as E999`, it correctly returned **0 claims**.
+1.The architecture uses separate components for handling chat requests, processing messages, and retrieving information. In Module 3b, I use a LangGraph agent with a model node, a tool node, and a routing edge to control how the agent works.
 2.
-3. If a row in `expense_claims.csv` has missing or invalid data, the tool skips that row and logs a warning to stderr. This ensures that incorrect records are not passed to the AI model while valid expense claims can still be returned.
+3. The system prevents employees from accessing other employees' expense claims. Before calling the AI agent, handler.py uses guard.refusal_for() to check the message for another employee's staff ID. The agent also has a maximum limit of 4 AI calls to prevent it from running indefinitely.
 4. The `call_gemini()` function in `gemini_client.py` wraps the Gemini API call with tenacity's retry decorator, configured for 3 attempts with exponential backoff (1s, 2s, 4s waits). If all attempts fail, it raises `GeminiAPIError` which handler.py converts to a friendly apology message shown to the employee. This prevents temporary network issues or API overloads from breaking the desk.
 5.The `submitted_on` field uses the `YYYY-MM-DD` date format, the same as `expense_date`. For example, claim EXP-0031 has a submission date of `2026-12-02`, which keeps both date fields consistent.
-6.
+6. Module 3b uses a graph in LangGraph to control the agent's execution. It has a model node, a tool node, and a routing edge that checks whether more tool calls are allowed. The guard also uses a case-insensitive pattern to detect staff IDs such as E012 and e012.
 7. Each answer's cost comes from the token counts returned in the response's `usage_metadata` field (input, output, and total tokens), which the `@traceable` decorator sends to LangSmith for cost tracking. A typical simple question uses around 15-30 total tokens and completes in under 2 seconds, though the exact numbers depend on question length and answer complexity.
 8.
+

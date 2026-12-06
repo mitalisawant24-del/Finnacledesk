@@ -11,7 +11,7 @@ from google.genai import types
 from langgraph.graph import StateGraph, START, END
 from mcp import ClientSession
 
-from model_tools import list_tools, call_model, call_tool, tool_reply, ai_step, tool_step
+from model_tools import list_tools, call_model, call_tool, tool_reply, ai_step, tool_step as make_tool_step
 
 MAX_AI_CALLS = 4  # a confused model must not loop and spend money
 
@@ -86,8 +86,7 @@ async def tool_step(state: AgentState) -> AgentState:
         seconds = round(time.time() - start, 2)
         
         # Add tool step
-        new_steps.append(tool_step(call.name, result, seconds))
-        
+        new_steps.append(make_tool_step(call.name, result, seconds))        
         # Save result for citations (only if not an error)
         if not isinstance(result, Exception):
             new_tool_results.append({"name": call.name, "data": result})
