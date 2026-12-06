@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1.
 2.
-3.
+3.My tool is `get_my_expense_claims`. It retrieves only the expense claims belonging to the employee who is asking. The employee's identity is obtained from the authenticated context (`ctx`), not from an employee ID supplied by the AI model.
 4. The `call_gemini()` function in `gemini_client.py` wraps the Gemini API call with tenacity's retry decorator, configured for 3 attempts with exponential backoff (1s, 2s, 4s waits). If all attempts fail, it raises `GeminiAPIError` which handler.py converts to a friendly apology message shown to the employee. This prevents temporary network issues or API overloads from breaking the desk.
 5.
 6.
